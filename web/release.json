@@ -1,6 +1,6 @@
 {
   "version": "0.8",
-  "release": "0.8-cbd1ae74dac7",
+  "release": "0.8-01f7ffb8f940",
   "normalization": "UTF-8; CRLF normalized to LF",
   "assets": {
     "style.css": "227733192fd999c79b2f656ed5d9012374005a13b3d191added87b04a9e23024",
@@ -11,8 +11,8 @@
     "core.js": "46f8dcbfee1bf9ec5a274353f9fff2049135cc2ac84536c998bd0aba80969702",
     "labs.js": "730d3dcd265f4e3075a60163f97df569e6aa5f0ab37f2508236476b69ff63a70",
     "app.js": "bdb9f5fdd423d9ecea1f8eed34cfb7b9d8f37de88714bffd40fe122523d72002",
-    "tutor.css": "5dece1a16a085d8b45da69655b9a9b201c20ecc0f5b30a4787f5bc082e8c860c",
-    "tutor.js": "1ff2c2a79d3086f72f4393aa07914c4186f34bd94bb15978205451d3b09db328",
-    "tutor-ui.js": "2252ba509bff1527e5e9c523d21272b2d13f8766ab2230b1e705ed951e77933b"
+    "tutor.css": "b03afb2795e1b721cb1fa2227a0a2f82f2e1025a1d8d56bc8ca82e358f1b4006",
+    "tutor.js": "784a547095161bec324c74173a27efb21e056f89638d1f6cd385b33c1a7d4a28",
+    "tutor-ui.js": "bdfcbf5337bd93f452d112da0563786955e901f89bef6915ed95b6c3b9dd9508"
   }
 }

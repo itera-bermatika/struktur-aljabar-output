@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "release": "ring-0.2-253ece0b83ce",
+  "release": "ring-0.2-f22f84ae6ca5",
   "chapters": 13,
   "exercises": 65,
   "workedExamples": 26,
@@ -33,15 +33,15 @@
     },
     {
       "file": "tutor.js",
-      "sha256": "9447f1302650d05dfb1a454fde4a1668acda1dc636466f80a09e672603eb739d"
+      "sha256": "1230961d5804adf1bfae2ee7f2a1e746d820a030659dbe3cc7aa869ea7d44e04"
     },
     {
       "file": "tutor-ui.js",
-      "sha256": "0a18a328e5c40d0946de7068f29637873238a8cc489237a859522880ac9f5710"
+      "sha256": "33cf241e2f92b28e4e02f5d81d216583847ef04c4328121217b5cfc63c0a65b6"
     },
     {
       "file": "tutor.css",
-      "sha256": "5dece1a16a085d8b45da69655b9a9b201c20ecc0f5b30a4787f5bc082e8c860c"
+      "sha256": "b03afb2795e1b721cb1fa2227a0a2f82f2e1025a1d8d56bc8ca82e358f1b4006"
     },
     {
       "file": "tutor-topics.json",

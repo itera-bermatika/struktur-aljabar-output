@@ -412,3 +412,5 @@
 :root{--tutor-primary:#163e47;--tutor-text:#163e47}
 @media(min-width:1024px) and (max-width:1500px){body.tutor-open .reader{display:block}body.tutor-open .side{display:none}body.tutor-open .mobile-path{display:block}}
 #foundation-tutor-root [hidden]{display:none!important}
+
+.tutor-usage{font-size:11px;line-height:1.4;color:var(--tutor-muted);margin:0;padding:4px 16px;border-top:1px solid var(--tutor-border)}
