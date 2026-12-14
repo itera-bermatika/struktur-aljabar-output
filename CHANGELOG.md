@@ -109,3 +109,7 @@
 ## Web Grup 0.8 — 14 Desember 2026
 
 Tutor AI konseptual pada Bab 0–13, dengan profil Teori Grup, MathJax, empat pilihan bantuan, riwayat per bab dan tampilan mobile.
+
+## Web Ring 0.2 — 14 Desember 2026
+
+Tutor konseptual untuk 13 bab, profil ring sesuai konvensi buku, konteks dan riwayat per bab, serta bantuan definisi, contoh/bukan contoh dan bukti bertahap.
