@@ -11,3 +11,7 @@ Worker bersama mendukung foundation, group dan ring. Versi Cloudflare efc56808; 
 Validasi: 20 tes tutor/Worker dan tiga tes cakupan/konfigurasi/manifest Ring; perhitungan 34 kasus ring, 1573 homomorfisme, 3600 Euclid, 992 pembagian polinomial, aksioma F4 dan 512 pola paritas. Browser Edge memeriksa konteks seluruh Bab 1–13, pemulihan riwayat Bab 1, katalog tanpa tutor, tampilan 320px dan balasan konsep ring tanpa satuan. Notasi memakai MathJax lokal yang sama dengan bacaan.
 
 Pemeliharaan: edit ring/web/tutor-topics.json di repositori sumber privat. Jalankan node scripts/siapkan_rilis_ring.cjs untuk menanam konfigurasi, menyelaraskan query aset dan manifest, serta menyalin keluaran ke publikasi/github-output/web-ring. Jalankan node scripts/periksa_web_ring.cjs dan node --test scripts/periksa_tutor_ring.cjs. Perubahan Worker harus diterbitkan ke Cloudflare tersendiri; GitHub Pages hanya menerbitkan frontend. Worker kanonis dipelihara bersama di fondasi-matematika/workers dan disalin ke sumber privat.
+
+## Pemulihan kuota 14 Desember 2026
+
+Worker a0007992 kini mencoba Flash Lite satu kali jika Flash menolak karena 429. Profil dan konteks bab dipertahankan, dengan deadline bersama 25 detik. Tidak mengulang model sama atau melakukan retry tanpa batas. Jika cadangan juga mencapai kuota, pengguna memperoleh pesan batas yang lebih jelas. Billing dan secret tidak diubah. Uji publik Grup Bab 3 berhasil.
