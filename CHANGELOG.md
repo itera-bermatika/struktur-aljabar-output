@@ -105,3 +105,7 @@
 - Pemeriksaan contoh terpilih, rujukan silang, kompilasi, dan tampilan.
 - Bibliografi, indeks, solusi lengkap, kegiatan digital, dan audit
   akademik independen masih menjadi pekerjaan berikutnya.
+
+## Web Grup 0.8 — 14 Desember 2026
+
+Tutor AI konseptual pada Bab 0–13, dengan profil Teori Grup, MathJax, empat pilihan bantuan, riwayat per bab dan tampilan mobile.

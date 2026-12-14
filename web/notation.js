@@ -32,7 +32,7 @@
  let scheduled=false;
  function schedule(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;render();});}
  function observe(){observer.observe(document.body,{childList:true,subtree:true});}
- function start(){observer=new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest?.('mjx-container,mjx-assistive-mml'))))schedule();});observe();schedule();}
+ function start(){observer=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('[data-no-math]')&&[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest?.('mjx-container,mjx-assistive-mml'))))schedule();});observe();schedule();}
  document.addEventListener('grup-mathjax-ready',()=>{ready=true;schedule();});
  if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>{ready=true;schedule();}).catch(()=>document.documentElement.dataset.mathStatus='unavailable');
  window.GrupNotation={inline:tex=>source(tex),display:tex=>source(tex,true),format,request:schedule};

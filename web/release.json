@@ -1,15 +1,18 @@
 {
-  "version": "0.7",
-  "release": "0.7-b463d738b9ca",
+  "version": "0.8",
+  "release": "0.8-cbd1ae74dac7",
   "normalization": "UTF-8; CRLF normalized to LF",
   "assets": {
     "style.css": "227733192fd999c79b2f656ed5d9012374005a13b3d191added87b04a9e23024",
     "mathjax-config.js": "d6e66da436ea1bd1024120cae883956d0f8066c238b7a47f6e42d02a1120cb96",
     "vendor/mathjax/tex-mml-svg.js": "f2d1b40413f9c631ce5a074d10727716f89e8099b61a0fd083316eadf3abe173",
-    "notation.js": "8d2f5a3633bbea5742666e571c8674c4cae1a91b77c378a4899475cee6b371f7",
+    "notation.js": "8ccaec59d44f5d2dc933d5481a7505ae5646ae2834d90b6d312f38116f693d7e",
     "lessons.js": "14b6914a11a415d9516d74f92512f208ab3f1dec35111031a0d0030f353508be",
     "core.js": "46f8dcbfee1bf9ec5a274353f9fff2049135cc2ac84536c998bd0aba80969702",
     "labs.js": "730d3dcd265f4e3075a60163f97df569e6aa5f0ab37f2508236476b69ff63a70",
-    "app.js": "808d09f54339e8348794d8189bfbb26017cc401b5e32e9772e1e13079388497c"
+    "app.js": "bdb9f5fdd423d9ecea1f8eed34cfb7b9d8f37de88714bffd40fe122523d72002",
+    "tutor.css": "5dece1a16a085d8b45da69655b9a9b201c20ecc0f5b30a4787f5bc082e8c860c",
+    "tutor.js": "1ff2c2a79d3086f72f4393aa07914c4186f34bd94bb15978205451d3b09db328",
+    "tutor-ui.js": "2252ba509bff1527e5e9c523d21272b2d13f8766ab2230b1e705ed951e77933b"
   }
 }

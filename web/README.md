@@ -26,3 +26,7 @@ Kernel dan citra hanya ditampilkan setelah syarat keterdefinisian peta
 kelas residu dipenuhi. Konvensi D4 mengikuti buku: r=(1234), s=(24),
 komposisi dari kanan ke kiri. Hasil perhitungan contoh tidak menggantikan
 bukti matematis umum.
+
+## Tutor AI 0.8
+
+Tombol Tanya AI Tutor tersedia pada Bab 0–13. Profil khusus Teori Grup memandu makna definisi, contoh/bukan contoh, dan bukti bertahap. Percakapan dibedakan per bab. Pesan dikirim ke layanan Gemini melalui Cloudflare ketika pengguna mengirim pertanyaan; isian latihan tidak dikirim otomatis. AI dapat keliru; periksa alasan serta hipotesis teoremanya. Rincian pemeliharaan: ../TUTOR_AI_GRUP.md.
