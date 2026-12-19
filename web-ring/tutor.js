@@ -50,7 +50,7 @@ class GuidedMathTutor {
     if (this.chatContainer) this.chatContainer.setAttribute('data-no-equation', '');
     this.onMathReady = () => this.typesetMath(this.chatContainer);
     this.onCancel = () => this.cancelRequest();
-    document.addEventListener('ring-mathjax-ready', this.onMathReady);
+    document.addEventListener('fondasi-mathjax-ready', this.onMathReady);
     document.getElementById('tutor-cancel-btn')?.addEventListener('click', this.onCancel);
     this.onUsageRefresh = () => this.refreshUsage();
     this.onUsageStorage = e => {if(e.key==='itera-tutor-usage'){this.usage=GuidedMathTutor.cachedUsage();this.renderUsage();}};
@@ -143,7 +143,7 @@ class GuidedMathTutor {
   }
 
   renderWelcomeMessage(shouldTypeset = true) {
-    const welcomeText = `Topik: **${this.chapterTitle}**. Tulis pertanyaanmu, atau sertakan soal dan langkah yang ingin kamu periksa. Kita hubungkan contoh, definisi, dan alasan matematisnya.`;
+    const welcomeText = `Topik: **${this.chapterTitle}**. Tulis pertanyaanmu, atau sertakan soal dan langkah yang ingin kamu periksa. Kita mulai dari contoh sederhana.`;
     this.appendMessage("ai", welcomeText, shouldTypeset, null, "question");
   }
 
@@ -277,10 +277,29 @@ class GuidedMathTutor {
     }
   }
 
+  static normalizeMath(tex) {
+    // JSON may decode an unescaped TeX \b or \f as a control character.
+    // Recover only recognizable commands, never infer a missing exponent.
+    return String(tex)
+      .replace(/\u0008(igcap|igcup|eta|ar|oldsymbol)/g, (_, tail) => '\\b' + tail + ' ')
+      .replace(/\u000c(rac)(?=\s*\{)/g, () => '\\frac')
+      .replace(/\\\\(?=(?:mathbb|mathcal|mathrm|mathbf|frac|sqrt|bigcap|bigcup|cap|cup|in|subseteq|forall|exists|times|neq|leq|geq)\b)/g, '\\')
+      .replace(/\\(bigcap|bigcup|cap|cup)(?=[A-Z])/g, (_, command) => '\\' + command + ' ');
+  }
+
   formatTextWithMathProtection(text) {
     const escape = text => String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const mathTokens = [];
-    const protectedText = String(text).replace(
+    // Accept math accidentally enclosed in Markdown code spans. Keep actual
+    // code/prose as code, and retain the exact mathematical meaning supplied.
+    const input = String(text).replace(/`([^`\n]+)`/g, (match, value) => {
+      const tex = GuidedMathTutor.normalizeMath(value);
+      const math = /^[A-Za-z]$/.test(tex.trim()) ||
+        (/^[A-Za-z0-9\\{}_^+\-−=<>≤≥∈∩∪(),.\s]+$/.test(tex) &&
+         (/[0-9_^+−=<>≤≥∈∩∪]/.test(tex) || /\\(?:bigcap|bigcup|cap|cup|frac|mathbb|in|subseteq)\b/.test(tex)));
+      return math ? '\\(' + tex + '\\)' : match;
+    });
+    const protectedText = input.replace(
       /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\))/g,
       (match) => {
         const token = `@@MATH_TOKEN_${mathTokens.length}@@`;
@@ -294,7 +313,7 @@ class GuidedMathTutor {
           .replace(/</g, " \\lt ")
           .replace(/>/g, " \\gt ");
         const display = normalizedMath.startsWith('\\[');
-        const tex = normalizedMath.slice(2,-2);
+        const tex = GuidedMathTutor.normalizeMath(normalizedMath.slice(2,-2));
         mathTokens.push(`<span class="tutor-equation" data-tutor-tex="${escape(tex)}" data-display="${display}">${escape(normalizedMath)}</span>`);
         return token;
       }
@@ -409,7 +428,7 @@ class GuidedMathTutor {
     this.setLoading(false);
     if (this.onKeydown) this.inputElement?.removeEventListener('keydown', this.onKeydown);
     if (this.onInput) this.inputElement?.removeEventListener('input', this.onInput);
-    if (this.onMathReady) document.removeEventListener('ring-mathjax-ready', this.onMathReady);
+    if (this.onMathReady) document.removeEventListener('fondasi-mathjax-ready', this.onMathReady);
     if (this.onCancel) document.getElementById('tutor-cancel-btn')?.removeEventListener('click', this.onCancel);
   }
 }
